@@ -1,0 +1,17 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const user_1 = require("./models/user");
+const car_1 = require("./models/car");
+const rentalSystem_1 = require("./models/rentalSystem");
+const system = new rentalSystem_1.RentalSystem();
+system.addCar(new car_1.Sedan(1, "Honda City"));
+system.addCar(new car_1.SUV(2, "Toyota Fortuner"));
+system.addCar(new car_1.LuxuryCar(3, "BMW 7 Series"));
+const user1 = new user_1.User(1, "Fathima");
+const user2 = new user_1.User(2, "Rahul");
+system.listCars();
+system.bookCar(user1, 1, 3);
+system.bookCar(user2, 2, 5);
+system.listBookings();
+system.returnCar(1);
+system.listCars();
